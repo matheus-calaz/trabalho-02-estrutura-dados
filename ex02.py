@@ -1,3 +1,5 @@
+# Matheus Augusto Muller Calazans - RA 129678
+
 def mediana_de_tres(v: list, ini: int, fim: int) -> int:
     meio = (ini + fim) // 2
     if (v[ini] <= v[meio] <= v[fim]) or (v[fim] <= v[meio] <= v[ini]):

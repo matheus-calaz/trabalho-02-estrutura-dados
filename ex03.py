@@ -1,5 +1,7 @@
+# Matheus Augusto Muller Calazans - RA 129678
+
 def le_arquivo(filename: str) -> str:
-    f = open(filename, encoding="utf-8")
+    f = open(filename)
     texto = f.read()
     f.close()
     return texto
@@ -8,11 +10,10 @@ def le_arquivo(filename: str) -> str:
 def contar_palavras(texto: str) -> dict[str, int]:
     ocorrencias: dict[str, int] = {}
     for palavra in texto.split():
-        chave = palavra.lower()
-        if chave in ocorrencias:
-            ocorrencias[chave] += 1
+        if palavra in ocorrencias:
+            ocorrencias[palavra] += 1
         else:
-            ocorrencias[chave] = 1
+            ocorrencias[palavra] = 1
     return ocorrencias
 
 
@@ -28,7 +29,7 @@ def main() -> None:
     print(f"Arquivo carregado. Total de palavras diferentes: {len(ocorrencias)}")
 
     while True:
-        consulta = input("\nDigite a palavra para consultar (ou '0' para sair): ").strip().lower()
+        consulta = input("\nDigite a palavra para consultar (ou '0' para sair): ").strip()
         if consulta == "0":
             print("Programa encerrado.")
             break
